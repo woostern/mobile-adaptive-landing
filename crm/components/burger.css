@@ -1,0 +1,18 @@
+.burger {
+    display: flex;
+    align-items: flex-start;
+    width: 48px;
+    height: 48px;
+}
+
+.icon-dark {
+    display: none;
+}
+
+.dark-theme .icon-light {
+    display: none;
+}
+
+.dark-theme .icon-dark {
+    display: block;
+}

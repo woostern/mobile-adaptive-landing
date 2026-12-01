@@ -1,0 +1,30 @@
+.user {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    align-items: center;
+}
+
+.user__avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 48px;
+}
+
+.user__name {
+    font-weight: bold;
+}
+
+.user__email {
+    font-size: 20px;
+    font-weight: normal;
+    color: #6A7282;
+}
+
+.dark-theme .user__name {
+    color: white;
+}
+
+.dark-theme .user__email {
+    color: white;
+}

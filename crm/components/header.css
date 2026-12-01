@@ -1,0 +1,36 @@
+.schedule__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 86px;
+    width: 100%;
+    padding: 32px;
+}
+
+.schedule__content--line {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.schedule__content--line-button {
+    border: none;
+    background: none;
+}
+
+.schedule__content--line-icon {
+    width: 48px;
+    height: 48px;
+}
+
+.sun {
+    display: none;
+}
+
+.dark-theme .moon {
+    display: none;
+}
+
+.dark-theme .sun {
+    display: block;
+}

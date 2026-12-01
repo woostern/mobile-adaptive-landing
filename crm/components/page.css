@@ -1,0 +1,10 @@
+.page {
+    background: #e2e4e7;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+}
+
+.dark-theme .page {
+    background: #101828;
+}

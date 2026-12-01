@@ -10,9 +10,3 @@ function login() {
         console.log("Вы не вошли");
     }
 }
-
-function changeColorTheme() {
-    const body = document.body;
-
-    body.classList.toggle("dark-theme");
-}

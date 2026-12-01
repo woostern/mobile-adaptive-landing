@@ -3,7 +3,7 @@ function addTask() {
     const textInput = text.value.trim();
     if (textInput === "") return;
 
-    const tasks = document.getElementById("schedule-tasks-todo");
+    const tasks = document.getElementById("schedule-tasks");
 
     const task = document.createElement("div");
     task.classList.add("schedule__task");
@@ -22,24 +22,20 @@ function addTask() {
     label.append(checkbox, textInput);
 
     const actions = document.createElement("div");
-    actions.classList.add("schedule__task-actions");
+    actions.classList.add('user__actions');
 
-    const buttonEdit = document.createElement("button");
-    buttonEdit.classList.add("button");
-    const imgEdit = document.createElement("img");
-    imgEdit.classList.add("schedule__tasks-image");
-    imgEdit.src = "../../assets/pencil%201.png";
-    buttonEdit.append(imgEdit);
+    const edit = document.createElement('img');
+    edit.classList.add('edit');
+    edit.src = "../../assets/pencil 1.png";
 
-    const buttonDelete = document.createElement("button");
-    buttonDelete.classList.add("button");
-    const imgDelete = document.createElement("img");
-    imgDelete.classList.add("schedule__tasks--image-trash");
-    imgDelete.src = "../../assets/trash1.png";
-    buttonDelete.append(imgDelete);
 
-    actions.append(buttonEdit);
-    actions.append(buttonDelete);
+    const deleteButton = document.createElement('img');
+    deleteButton.classList.add('delete');
+    deleteButton.src = "../../assets/trash1.png";
+    deleteButton.addEventListener('click', () => {console.log("test" + "")})
+
+    actions.append(edit);
+    actions.append(deleteButton);
 
     task.append(label);
     task.append(actions);
@@ -48,8 +44,21 @@ function addTask() {
     text.value = "";
 }
 
-function changeColorTheme() {
-    const body = document.body;
+function filterTasks(filterType, clickedElement) {
+    document.querySelectorAll('.filter__item').forEach((el) => {
+        el.classList.remove('filter__item--active');
+    });
+    clickedElement.classList.add('filter__item--active');
 
-    body.classList.toggle("dark-theme");
+    document.querySelectorAll('.schedule__task').forEach((task) => {
+        const isCompleted = task.classList.contains('completed');
+
+        if (filterType === 'active' && isCompleted) {
+            task.style.display = 'none';
+        } else if (filterType === 'completed' && !isCompleted) {
+            task.style.display = 'none';
+        } else {
+            task.style.display = 'flex';
+        }
+    })
 }

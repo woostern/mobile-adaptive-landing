@@ -1,4 +1,4 @@
-.header {
+.sidebar {
     background: var(--color-primary);
     padding-top: var(--space-6-lg);
     padding-bottom: var(--space-6-lg);
@@ -64,7 +64,7 @@
 }
 
 @media (min-width: 768px) {
-    .header {
+    .sidebar {
         padding-right: 50px;
         padding-left: 50px;
     }
@@ -98,7 +98,7 @@
 }
 
 @media (min-width: 1280px) {
-    .header {
+    .sidebar {
         padding-right: clamp(50px, calc(5.357vw - 1.143px), 160px);
         padding-left: clamp(50px, calc(5.357vw - 1.143px), 160px);
     }

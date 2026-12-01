@@ -8,6 +8,21 @@ const users = [
         id: 2,
         name: 'Anna',
         email: 'annaanna@test.ru'
+    },
+    {
+        id: 3,
+        name: 'Max',
+        email: 'maxmax@test.ru'
+    },
+    {
+        id: 4,
+        name: 'Jan',
+        email: 'janjan@test.ru'
+    },
+    {
+        id: 5,
+        name: 'Feb',
+        email: 'febfeb@test.ru'
     }
 ];
 
@@ -16,19 +31,40 @@ function renderUsers() {
     users.forEach((user) => {
 
         const card = document.createElement('div');
-        card.classList.add('card');
-        const name = document.createElement('h2');
+        card.classList.add('page-user');
+
+        const id = document.createElement('div');
+        id.classList.add('user__id');
+        id.textContent = user.id;
+
+        const name = document.createElement('div');
+        name.classList.add('user__name');
         name.textContent = user.name;
 
-        const email = document.createElement('h2');
+        const email = document.createElement('div');
+        email.classList.add('user__email');
         email.textContent = user.email;
 
-        const id = document.createElement('h2');
-        id.textContent = user.id;
+        const actions = document.createElement('div');
+        actions.classList.add('user__actions');
+
+        const edit = document.createElement('img');
+        edit.classList.add('edit');
+        edit.src = "../../assets/pencil 1.png";
+
+
+        const deleteButton = document.createElement('img');
+        deleteButton.classList.add('delete');
+        deleteButton.src = "../../assets/trash1.png";
+        deleteButton.addEventListener('click', () => {console.log("test" + "")})
+
+        actions.append(edit);
+        actions.append(deleteButton);
 
         card.append(id);
         card.append(email);
         card.append(name);
+        card.append(actions);
 
         usersDiv.append(card);
     })
@@ -85,10 +121,4 @@ function addTask() {
     tasks.append(task);
 
     text.value = "";
-}
-
-function changeColorTheme() {
-    const body = document.body;
-
-    body.classList.toggle("dark-theme");
 }

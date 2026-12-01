@@ -1,0 +1,33 @@
+.schedule__menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    color: #6A7282;
+}
+
+.filters {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+}
+
+.filter__item--active {
+    color: black;
+}
+
+.filter__item {
+    cursor: pointer;
+}
+
+.filter__item:nth-child(2) {
+    border-left: 1px solid #6A7282;
+    padding-left: 4px;
+    border-right: 1px solid #6A7282;
+    padding-right: 4px;
+}
+
+.dark-theme .filter__item--active {
+    color: white;
+}

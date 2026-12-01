@@ -1,0 +1,13 @@
+.user__actions {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+}
+
+.dark-theme .edit {
+    content: url("../../assets/pencil1(1).png");
+}
+
+.dark-theme .delete {
+    content: url("../../assets/trash2.png");
+}

@@ -1,0 +1,26 @@
+.sidebar {
+    display: flex;
+    gap: 32px;
+    background: white;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-left: 34px;
+    padding-right: 34px;
+    padding-top: 45px;
+    width: fit-content;
+    max-width: 360px;
+}
+
+.sidebar__burger {
+    align-items: flex-start;
+}
+
+.sidebar__line {
+    width: 100%;
+    height: 1px;
+    background: #6A7282;
+}
+
+.dark-theme .sidebar {
+    background: #1E2939;
+}
