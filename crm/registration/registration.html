@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="../scripts/normalize.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../components/button.css">
+    <link rel="stylesheet" href="../components/input-text.css">
+    <link rel="stylesheet" href="../components/page.css">
+    <link rel="stylesheet" href="../components/header.css">
+    <link rel="stylesheet" href="login.css">
+
+    <title>Document</title>
+</head>
+<body>
+
+<div class="page">
+
+    <div class="schedule__content">
+        <div class="schedule__content--line">
+            <button id="schedule-content-line-button" class="schedule__content--line-button"
+                    onclick="changeColorTheme()">
+                <img class="schedule__content--line-icon moon" src="../../assets/moon1.png">
+                <img class="schedule__content--line-icon sun" src="../../assets/sun1.png">
+            </button>
+        </div>
+        <div class="login">
+            <h1 class="login__title">Регистрация</h1>
+            <div class="login__form">
+                <label>
+                    <input id="email" class="login__email-field" type="text" placeholder="Почта"/>
+                </label>
+                <label>
+                    <input id="password" class="login__password-field" type="password" placeholder="Введите пароль"/>
+                </label>
+            </div>
+            <button class="button" onclick="login()">Зарегистрироваться</button>
+
+        </div>
+    </div>
+</div>
+
+<script src="../scripts/colorTheme.js"></script>
+<script src="login.js"></script>
+</body>
+</html>
