@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="../components/input-text.css">
     <link rel="stylesheet" href="../components/page.css">
     <link rel="stylesheet" href="../components/header.css">
-    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="registration.css">
 
     <title>Document</title>
 </head>
@@ -31,19 +31,25 @@
             <h1 class="login__title">Регистрация</h1>
             <div class="login__form">
                 <label>
+                    <input id="name" class="login__name-field" type="text" placeholder="Имя"/>
+                </label>
+                <label>
                     <input id="email" class="login__email-field" type="text" placeholder="Почта"/>
                 </label>
                 <label>
                     <input id="password" class="login__password-field" type="password" placeholder="Введите пароль"/>
                 </label>
+                <label>
+                    <div id="error" class="error">Пароль должен быть не менее 8 символов</div>
+                </label>
             </div>
-            <button class="button" onclick="login()">Зарегистрироваться</button>
+            <button class="button" onclick="registration()">Зарегистрироваться</button>
 
         </div>
     </div>
 </div>
 
 <script src="../scripts/colorTheme.js"></script>
-<script src="login.js"></script>
+<script src="registration.js"></script>
 </body>
 </html>

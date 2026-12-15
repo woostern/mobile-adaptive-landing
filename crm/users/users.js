@@ -38,6 +38,10 @@ function renderUsers() {
         id.classList.add('user__id');
         id.textContent = user.id;
 
+        const avatar = document.createElement('img');
+        avatar.classList.add('user__avatar');
+        avatar.src = '../../assets/avatarPlaceholder.png';
+
         const name = document.createElement('div');
         name.classList.add('user__name');
         name.textContent = user.name;
@@ -53,6 +57,58 @@ function renderUsers() {
         edit.classList.add('edit');
         edit.src = "../../assets/pencil 1.png";
 
+        edit.addEventListener("click", () => {
+
+            const emailInput = document.createElement('input');
+            emailInput.type = 'email';
+            emailInput.value = email.textContent;
+            emailInput.classList.add('user__edit-input');
+
+            const nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.value = name.textContent;
+            nameInput.classList.add('user__edit-input');
+
+            email.replaceWith(emailInput);
+            name.replaceWith(nameInput);
+
+            const saveChange = async () => {
+                const newEmail = emailInput.value.trim();
+                const newName = nameInput.value.trim();
+                const apiUrl = 'https://task-crm.deep-oasis.ru';
+
+                try {
+                    const token = localStorage.getItem('token');
+                    const response = await fetch(apiUrl + '/api/users/' + item.id, {
+                        method: 'PATCH',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + token
+                        },
+                        body: JSON.stringify({
+                            email: newEmail,
+                            name: newName
+                        })
+                    });
+                    if (response.ok) {
+                        email.textContent = newEmail;
+                        name.textContent = newName;
+
+                        emailInput.replaceWith(email);
+                        nameInput.replaceWith(name);
+                    }
+                } catch (error) {
+                    console.error(error);
+                }
+            };
+            emailInput.addEventListener("keypress", (e) => {
+                if (e.key === "Enter") saveChange();
+            });
+            nameInput.addEventListener("keypress", (e) => {
+                if (e.key === "Enter") saveChange();
+            })
+        })
+
 
         const deleteButton = document.createElement('img');
         deleteButton.classList.add('delete');
@@ -63,6 +119,7 @@ function renderUsers() {
         actions.append(deleteButton);
 
         card.append(id);
+        card.append(avatar);
         card.append(email);
         card.append(name);
         card.append(actions);
@@ -76,10 +133,18 @@ async function loadUsers() {
     const apiUrl = 'https://task-crm.deep-oasis.ru';
 
     try {
-        const response = await fetch(apiUrl + '/api/users');
+        const token = localStorage.getItem("token");
+
+        const response = await fetch(apiUrl + '/api/users', {
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token
+            }
+        });
 
         const data = await response.json();
         users = data.items;
+        console.log(users);
         renderUsers();
     } catch (error) {
         console.error(error);

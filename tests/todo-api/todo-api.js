@@ -44,7 +44,7 @@ async function createTask() {
             method: 'POST',
             body: JSON.stringify(newTask),
             headers: {
-                'content-type': 'application/json',
+                'content-type': 'application/json'
             }
         });
 

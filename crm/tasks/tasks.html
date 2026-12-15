@@ -33,7 +33,7 @@
             <img class="burger icon-light" src="../../assets/menu1.png">
             <img class="burger icon-dark" src="../../assets/menu2.png">
         </div>
-        <div class="user">
+        <div id="user" class="user">
 <!--            <img class="user__avatar" src="../../assets/avatar.png" alt="">-->
 <!--            <div class="user__name">Jane Doe</div>-->
 <!--            <div class="user__email">test@mail.ru</div>-->
@@ -50,9 +50,9 @@
             <a class="tab-item" href="../users/users.html">
                 <img class="icon" src="../../assets/free-icon-user-456212.png" alt=""> <span>Пользователи</span>
             </a>
-            <a class="tab-item" href="../login/login.html">
+            <div class="tab-item" onclick="logout()">
                 <img class="icon" src="../../assets/free-icon-sign-out-option-25376.png" alt=""> <span>Выйти</span>
-            </a>
+            </div>
         </div>
     </div>
 
@@ -87,6 +87,7 @@
     </div>
 </div>
 
+<script src="../scripts/logout.js"></script>
 <script src="../scripts/loadUser.js"></script>
 <script src="../scripts/colorTheme.js"></script>
 <script src="./tasks.js"></script>

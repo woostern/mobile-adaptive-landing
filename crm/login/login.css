@@ -1,5 +1,3 @@
-
-
 .login {
     display: flex;
     flex-direction: column;
@@ -26,4 +24,16 @@
 
 .dark-theme .sun {
     display: block;
+}
+
+.dark-theme .login__error-message {
+    color: white;
+}
+
+.dark-theme .login__email-field {
+    color: white;
+}
+
+.dark-theme .login__password-field {
+    color: white;
 }

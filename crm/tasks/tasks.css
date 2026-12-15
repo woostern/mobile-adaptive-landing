@@ -11,6 +11,8 @@
     gap: 32px;
     width: 100%;
     margin-top: -36px;
+    overflow-y: auto;
+    max-height: 40vh;
 }
 
 .schedule__task {
@@ -44,6 +46,10 @@
     accent-color: black;
     width: 18px;
     height: 18px;
+}
+
+.edit {
+    background: none;
 }
 
 .dark-theme .schedule-title {

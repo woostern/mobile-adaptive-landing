@@ -2,7 +2,15 @@ async function loadCountTasks() {
     const apiUrl = 'https://task-crm.deep-oasis.ru';
 
     try {
-        const countTasks = await fetch(apiUrl + '/api/dashboard/tasks');
+
+        const token = localStorage.getItem("token");
+
+        const countTasks = await fetch(apiUrl + '/api/dashboard/tasks', {
+            headers: {
+                'content-type': 'application/json',
+                'Authorization': 'Bearer ' + token
+            }
+        });
 
         const data = await countTasks.json();
         console.log(data);
@@ -20,7 +28,15 @@ async function loadTopUsers() {
     const apiUrl = 'https://task-crm.deep-oasis.ru';
 
     try {
-        const topUsers = await fetch(apiUrl + '/api/dashboard/top-users');
+
+        const token = localStorage.getItem('token');
+
+        const topUsers = await fetch(apiUrl + '/api/dashboard/top-users', {
+            headers: {
+                'content-type': 'application/json',
+                'Authorization': 'Bearer ' + token
+            }
+        });
         const data = await topUsers.json();
         console.log(data);
 

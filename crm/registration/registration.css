@@ -1,11 +1,18 @@
-
-
 .login {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 16px;
     width: 500px;
+}
+
+.error {
+    color: red;
+    display: none;
+}
+
+.error--show {
+    display: block;
 }
 
 .dark-theme .login__title {
