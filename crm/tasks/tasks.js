@@ -23,6 +23,8 @@ async function addTask() {
 
 }
 
+let currentTask;
+
 async function loadTasks() {
 
     const apiUrl = 'https://task-crm.deep-oasis.ru';
@@ -71,41 +73,13 @@ async function loadTasks() {
 
             edit.addEventListener("click", () => {
 
-                const editInput = document.createElement("input");
-                editInput.type = "text";
-                editInput.value = taskText.textContent;
-                editInput.classList.add("edit-input");
+                currentTask = item.id;
+                console.log('rename');
+                const renameInput = document.getElementById("dialog__input");
+                renameInput.value = item.text;
+                const dialog = document.getElementById('task-dialog');
+                dialog.showModal();
 
-                taskText.replaceWith(editInput);
-                editInput.focus();
-
-
-                const saveChange = async () => {
-                    const newText = editInput.value.trim();
-
-                    try {
-                        const token = localStorage.getItem('token');
-                        const response = await fetch(apiUrl + '/api/tasks/' + item.id, {
-                            method: 'PATCH',
-                            headers: {
-                                'content-type': 'application/json',
-                                'Authorization': 'Bearer ' + token
-                            },
-                            body: JSON.stringify({text: newText})
-                        });
-                        if (response.ok) {
-                            taskText.textContent = newText;
-                            editInput.remove();
-                            taskText.style.display = "block";
-                        }
-                    } catch (err) {
-                        console.log(err);
-                    }
-                };
-
-                editInput.addEventListener("keypress", (e) => {
-                    if (e.key === "Enter") saveChange();
-                })
             })
 
 
@@ -159,3 +133,36 @@ function filterTasks(filterType, clickedElement) {
         }
     })
 }
+
+function closeDialog() {
+    const dialog = document.getElementById('task-dialog');
+    dialog.close();
+}
+
+async function saveNewTaskName() {
+
+    debugger;
+    const apiUrl = 'https://task-crm.deep-oasis.ru';
+    const newTaskNameInput = document.getElementById("dialog__input");
+    const newText = newTaskNameInput.value;
+    try {
+        const token = localStorage.getItem('token');
+        const response = await fetch(apiUrl + '/api/tasks/' + currentTask, {
+            method: 'PATCH',
+            headers: {
+                'content-type': 'application/json',
+                'Authorization': 'Bearer ' + token
+            },
+            body: JSON.stringify({text: newText})
+        });
+        if (response.ok) {
+            await loadTasks();
+        }
+        closeDialog();
+    } catch (err) {
+        console.log(err);
+    }
+
+
+}
+

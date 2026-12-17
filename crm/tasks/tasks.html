@@ -34,9 +34,9 @@
             <img class="burger icon-dark" src="../../assets/menu2.png">
         </div>
         <div id="user" class="user">
-<!--            <img class="user__avatar" src="../../assets/avatar.png" alt="">-->
-<!--            <div class="user__name">Jane Doe</div>-->
-<!--            <div class="user__email">test@mail.ru</div>-->
+            <!--            <img class="user__avatar" src="../../assets/avatar.png" alt="">-->
+            <!--            <div class="user__name">Jane Doe</div>-->
+            <!--            <div class="user__email">test@mail.ru</div>-->
         </div>
         <div class="sidebar__line"></div>
 
@@ -69,7 +69,8 @@
 
             <h1 class="schedule-title">Задачи</h1>
             <div class="schedule__input">
-                <input id="schedule-input-form" class="schedule__input--form" placeholder="Введите здесь ваше задание...">
+                <input id="schedule-input-form" class="schedule__input--form"
+                       placeholder="Введите здесь ваше задание...">
                 <button id="schedule-input-button" class="button" onclick="addTask()">+ Add</button>
             </div>
             <div class="schedule__menu">
@@ -83,6 +84,16 @@
 
             <div id="schedule-tasks" class="schedule__tasks">
             </div>
+            <dialog id="task-dialog" class="dialog">
+                <div class="dialog__content">
+                    <h2>Переименовать задачу</h2>
+                    <input id="dialog__input" type="text" placeholder="Новое название задачи">
+                    <div class="dialog__buttons">
+                        <button class="dialog__close-button button" onclick="closeDialog()">Отменить</button>
+                        <button class="dialog__close-button button" onclick="saveNewTaskName()">Сохранить</button>
+                    </div>
+                </div>
+            </dialog>
         </div>
     </div>
 </div>

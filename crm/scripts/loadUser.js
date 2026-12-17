@@ -77,6 +77,7 @@ async function loadUser() {
 
         const edit = document.createElement('button');
         edit.classList.add('change__avatar');
+        edit.classList.add('button');
         edit.textContent = 'Change Avatar';
         edit.onclick = async () => {
             console.log("test");
